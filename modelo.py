@@ -64,14 +64,19 @@ REFERENCES = {'order_items': ['orders', 'products'],
 
 def connect():
     root = Path(__file__).parent
-    load_dotenv(root / ".env")
-    project = os.environ["GCP_PROJECT_ID"]
-    dataset = os.environ["BQ_DATASET_ID"]
+    load_dotenv(root / ".env", override=True)
+    project = os.getenv("GCP_PROJECT_ID", "")
+    dataset = os.getenv("BQ_DATASET_ID", "")
     if not re.fullmatch(r"[a-z0-9-]+", project) or not re.fullmatch(r"[a-zA-Z0-9_]+", dataset):
         raise ValueError("Revisa el proyecto y el dataset en .env")
     key = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
     if key:
-        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = str(root / key)
+        path = root / key
+        if not path.is_file():
+            raise FileNotFoundError("Revisa la ruta GOOGLE_APPLICATION_CREDENTIALS de .env")
+        return bigquery.Client.from_service_account_json(
+            str(path), project=project, location="EU"
+        ), f"{project}.{dataset}"
     return bigquery.Client(project=project, location="EU"), f"{project}.{dataset}"
 
 

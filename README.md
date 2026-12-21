@@ -18,6 +18,8 @@ En VS Code, abre la carpeta del proyecto con las extensiones Python y Jupyter. S
 
 El [cuaderno de investigación](parte_1_sql_murder_mystery/investigacion.ipynb) consulta en modo de solo lectura la copia local de SQLite incluida en el proyecto. El punto de partida es un asesinato ocurrido en SQL City el 15 de enero de 2018.
 
+Las ocho consultas se han contrastado con el intérprete web. Tanto el juego como la copia local confirman las dos respuestas.
+
 Juego y datos de [SQL Murder Mystery](https://mystery.knightlab.com/), de Joon Park y Cathy He.
 
 ## Parte 2 · Nexo Tech
