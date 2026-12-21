@@ -20,6 +20,20 @@ El [cuaderno de investigación](parte_1_sql_murder_mystery/investigacion.ipynb) 
 
 Juego y datos de [SQL Murder Mystery](https://mystery.knightlab.com/), de Joon Park y Cathy He.
 
-## Parte 2 · Modelo de datos
+## Parte 2 · Nexo Tech
 
-Pendiente de confirmar el caso de negocio. La primera parte funciona sin credenciales de Google Cloud.
+Tienda de electrónica con ventas en Europa. El [diagrama](parte_2_modelo_bigquery/docs/er_diagram.png) resume las siete tablas. Las [decisiones de diseño](parte_2_modelo_bigquery/docs/normalizacion.md) explican las relaciones y la normalización.
+
+### Prueba local
+
+Abre el segundo cuaderno y ejecuta hasta las comprobaciones previas a la carga. No requiere cuenta de Google. Se generan 500 clientes, 70 productos, 2.000 pedidos, 4.500 líneas, un pago por pedido y reseñas para el 35 % de las líneas entregadas.
+
+### Ejecución en BigQuery
+
+Usa un proyecto con la API de BigQuery habilitada y permisos para ejecutar consultas y crear el dataset y las tablas. Copia `.env.example` a `.env` y completa el identificador de proyecto, un nombre de dataset nuevo (por ejemplo `nexo_tech`) y la ruta local de la clave de servicio en `credentials/`. Mantén ambos fuera de Git. La ubicación configurada es EU.
+
+Ejecuta los [cuadernos](parte_2_modelo_bigquery/notebooks) en orden desde VS Code.
+
+1. `01_setup_bigquery` crea el dataset y las tablas a partir de `modelo.py`.
+2. `02_generate_data` genera y valida los datos antes de cargarlos. La carga requiere tablas vacías. Si se interrumpe, comprueba qué tablas se cargaron antes de repetirla con un dataset nuevo.
+3. `03_queries_verification` consulta ventas, unidades entregadas, captación de clientes, margen bruto y valoraciones.
