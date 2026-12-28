@@ -12,6 +12,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+En Windows con PowerShell, crea el entorno con `py -3.12 -m venv .venv`, actívalo con `.\.venv\Scripts\Activate.ps1` e instala las dependencias con `python -m pip install -r requirements.txt`.
+
 En VS Code, abre la carpeta del proyecto con las extensiones Python y Jupyter. Selecciona `.venv` como kernel y ejecuta las celdas en orden.
 
 ## Parte 1 · SQL Murder Mystery
@@ -32,7 +34,7 @@ Abre el segundo cuaderno y ejecuta hasta las comprobaciones previas a la carga. 
 
 ### Ejecución en BigQuery
 
-Usa un proyecto con la API de BigQuery habilitada y permisos para ejecutar consultas y crear el dataset y las tablas. Copia `.env.example` a `.env` y completa el identificador de proyecto, un nombre de dataset nuevo (por ejemplo `nexo_tech`) y la ruta local de la clave de servicio en `credentials/`. Mantén ambos fuera de Git. La ubicación configurada es EU.
+Usa un proyecto con la API de BigQuery habilitada y permisos para ejecutar consultas y crear el dataset y las tablas. Copia `.env.example` a `.env` y completa el identificador de proyecto, un nombre de dataset nuevo (por ejemplo `nexo_tech_v2`) y la ruta local de la clave de servicio en `credentials/`. Mantén ambos fuera de Git. La ubicación configurada es EU.
 
 Ejecuta los [cuadernos](parte_2_modelo_bigquery/notebooks) en orden desde VS Code.
 
@@ -42,8 +44,10 @@ Ejecuta los [cuadernos](parte_2_modelo_bigquery/notebooks) en orden desde VS Cod
 
 ### Resultados de la simulación
 
-La carga en BigQuery incluyó 500 clientes, 7 categorías, 70 productos, 2.000 pedidos, 4.500 líneas, 2.000 pagos y 1.376 valoraciones. Los importes de los 2.000 pagos coincidieron con la suma de las líneas de cada pedido tras aplicar los descuentos.
+El 28 de diciembre de 2026 cargué las siete tablas en `nexo_tech_v2`. Las 4.500 líneas corresponden a 2.000 pedidos, con un pago por pedido. Al contrastar en BigQuery los pagos con las líneas y sus descuentos, los 2.000 importes coincidieron. De las 3.933 líneas de pedidos entregados, 1.377 recibieron una valoración.
 
-Informática obtuvo el mayor margen bruto en pedidos entregados (187.626 €). El Móvil NX-8 encabezó la clasificación por unidades entregadas (101). Las cifras corresponden a datos ficticios.
+El Móvil NX-7 y el Portátil NX-3 comparten el primer puesto con 98 unidades entregadas cada uno. Informática aporta el mayor margen bruto en euros (129.247,49 €) y Periféricos registra el mayor margen porcentual (48,93 %).
 
-Los tres cuadernos incluyen las salidas de la ejecución. Para consultar la carga existente basta con ejecutar el tercero. En BigQuery Sandbox las tablas caducan a los 60 días.
+El [análisis de ventas](parte_2_modelo_bigquery/notebooks/03_queries_verification.ipynb) incluye las cinco consultas, los resultados y su interpretación. Las cifras son ficticias. La simulación utiliza direcciones generadas por país y una selección limitada de ciudades y códigos postales. Los precios y costes cambian en julio.
+
+Para consultar las tablas ya cargadas, ejecuta solo el tercer cuaderno. Los resultados guardados se pueden leer sin credenciales. En BigQuery Sandbox las tablas caducan a los 60 días.

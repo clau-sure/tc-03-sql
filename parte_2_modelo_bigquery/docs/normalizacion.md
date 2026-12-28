@@ -21,3 +21,13 @@ Una línea admite como máximo una valoración. Su clave identifica también la 
 - **1FN.** Cada campo contiene un solo valor. Los productos de un pedido se guardan en filas independientes y la dirección de entrega se separa en calle, código postal, ciudad y país.
 - **2FN.** En `order_items`, cantidad, precio, coste y descuento corresponden a la combinación de pedido y producto. En `reviews`, la puntuación y el comentario corresponden a esa compra concreta. El resto de tablas tiene una clave simple.
 - **3FN.** La descripción de una categoría se guarda en `categories` y el canal de captación en `customers`. La dirección del pedido registra el destino elegido en esa compra, que puede diferir del domicilio actual. El total se calcula a partir de las líneas y se contrasta con el importe registrado en el pago.
+
+### País y dirección de entrega
+
+He dejado `country` en `customers` porque solo necesito el nombre del país para agrupar clientes. Si tuviera que guardar su moneda o sus reglas fiscales, crearía una tabla de países. El nombre de una ciudad puede repetirse en varios países y el código postal se interpreta dentro de cada país. Las combinaciones de la muestra son limitadas y el modelo no presupone que una ciudad identifique un país.
+
+En cambio, si añadiera a `orders` el nombre actual del cliente, tendría la dependencia `order_id → customer_id → customer_name`. Esto incumpliría la 3FN y obligaría a modificar todos sus pedidos al corregir un nombre. Por eso recupero el nombre desde `customers`.
+
+### Integridad de los datos
+
+En BigQuery las claves se declaran con `NOT ENFORCED`. Antes de cargar, compruebo en pandas que las claves primarias sean únicas y que cada clave externa tenga una fila de referencia. También verifico que haya un pago por pedido, que cuadren los importes y que ninguna valoración sea anterior a la entrega.
