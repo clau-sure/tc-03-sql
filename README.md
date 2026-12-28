@@ -39,3 +39,11 @@ Ejecuta los [cuadernos](parte_2_modelo_bigquery/notebooks) en orden desde VS Cod
 1. `01_setup_bigquery` crea el dataset y las tablas a partir de `modelo.py`.
 2. `02_generate_data` genera y valida los datos antes de cargarlos. La carga requiere tablas vacías. Si se interrumpe, comprueba qué tablas se cargaron antes de repetirla con un dataset nuevo.
 3. `03_queries_verification` consulta ventas, unidades entregadas, captación de clientes, margen bruto y valoraciones.
+
+### Resultados de la simulación
+
+La carga en BigQuery incluyó 500 clientes, 7 categorías, 70 productos, 2.000 pedidos, 4.500 líneas, 2.000 pagos y 1.376 valoraciones. Los importes de los 2.000 pagos coincidieron con la suma de las líneas de cada pedido tras aplicar los descuentos.
+
+Informática obtuvo el mayor margen bruto en pedidos entregados (187.626 €). El Móvil NX-8 encabezó la clasificación por unidades entregadas (101). Las cifras corresponden a datos ficticios.
+
+Los tres cuadernos incluyen las salidas de la ejecución. Para consultar la carga existente basta con ejecutar el tercero. En BigQuery Sandbox las tablas caducan a los 60 días.
